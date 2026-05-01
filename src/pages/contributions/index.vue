@@ -1,29 +1,31 @@
 <template>
-  <v-container fluid>
-    <v-row align="center" style="background-color: #f5f5f5; margin: 0px 0px">
-      <v-col cols="auto">
-        <nuxt-link to="/">
-          <v-row align="center" no-gutters>
-            <v-col cols="auto">
-              <v-img width="50px" src="vrfox.png" />
-            </v-col>
-            <v-col>
-              <v-card-title class="large-text">Home</v-card-title>
-            </v-col>
-          </v-row>
-        </nuxt-link>
-      </v-col>
-      <v-col>
-        <h1>
-          Interactive Database for Object Selection Techniques in Consumer VR
-          Applications
-        </h1>
-      </v-col>
-    </v-row>
+  <v-layout>
+    <v-main>
+      <v-row align="center" no-gutters class="pa-4 bg-white border-b mb-4">
+        <v-col cols="auto" class="mr-6">
+          <nuxt-link to="/" style="text-decoration: none; color: inherit;">
+            <v-row align="center" no-gutters>
+              <v-col cols="auto" class="mr-3">
+                <v-img width="50px" src="vrfox.png" />
+              </v-col>
+              <v-col class="text-h5 font-weight-bold">
+                Home
+              </v-col>
+            </v-row>
+          </nuxt-link>
+        </v-col>
+        <v-col>
+          <div class="text-h4 font-weight-bold">
+            Interactive Database for Object Selection Techniques in Consumer VR Applications
+          </div>
+        </v-col>
+      </v-row>
+
+      <v-container fluid class="pt-2">
 
     <v-row>
       <v-col class="d-flex flex-column" cols="12" md="4">
-        <v-card class="mt-2 flex-grow-1">
+        <v-card class="mt-2 flex-grow-1 bg-white" elevation="0" border rounded="lg">
           <v-card-title>Contributions</v-card-title>
           <v-card-text>
             <p>
@@ -35,7 +37,7 @@
             </p>
           </v-card-text>
         </v-card>
-        <v-card class="mt-2 flex-grow-1">
+        <v-card class="mt-2 flex-grow-1 bg-white" elevation="0" border rounded="lg">
           <v-card-title>Contribution Guidelines</v-card-title>
           <v-card-text>
             <ul class="ml-12">
@@ -76,16 +78,16 @@
       </v-col>
 
       <v-col class="d-flex flex-column" cols="12" md="8">
-        <v-card class="mt-2 flex-grow-1">
+        <v-card class="mt-2 flex-grow-1 bg-white" elevation="0" border rounded="lg">
           <v-card-title>Citing</v-card-title>
-          <v-card-text class="py-0">
-            <p>
+          <v-card-text class="pb-2">
+            <p class="mb-2">
               If you find this database and taxonomy useful in your work, please
               consider citing the publication that this work is a part of:
             </p>
-            <highlightjs language="bibtex" :code="citationText" />
+            <BibtexCitation :text="citationText" />
           </v-card-text>
-          <v-card-text>
+          <v-card-text class="pt-0">
             We are also thankful to
             <a
               href="https://www.linkedin.com/in/tam-nguyen-ab5609201/"
@@ -107,16 +109,16 @@
 
     <v-row>
       <v-col>
-        <v-card class="mt-2">
+        <v-card class="mt-2 bg-white" elevation="0" border rounded="lg">
           <v-card-title>Coding Manual and the Taxonomy</v-card-title>
-          <v-card-subtitle
-            >Click on categories to expand definitions and
+          <v-card-subtitle>
+            Click on categories to expand definitions and
             examples</v-card-subtitle
           >
           <v-card-text>
             <v-row>
               <v-col cols="12" md="6">
-                <v-card class="mt-2">
+                <v-card class="mt-2" elevation="0" border rounded="lg">
                   <v-card-title>Where taxonomy</v-card-title>
                   <v-card-text>
                     <b>Reference Frame</b>
@@ -328,7 +330,7 @@
                     </v-expansion-panels>
                   </v-card-text>
                 </v-card>
-                <v-card class="mt-2">
+                <v-card class="mt-2" elevation="0" border rounded="lg">
                   <v-card-title>How taxonomy</v-card-title>
                   <v-card-text>
                     <b>Indication</b>
@@ -777,7 +779,7 @@
               </v-col>
 
               <v-col cols="12" md="6">
-                <v-card class="mt-2">
+                <v-card class="mt-2" elevation="0" border rounded="lg">
                   <v-card-text>
                     <template v-slot:default>
                       <v-img src="webscreen.png" />
@@ -792,6 +794,8 @@
     </v-row>
   </v-container>
   <CustomFooter />
+  </v-main>
+  </v-layout>
 </template>
 
 <script setup lang="ts">

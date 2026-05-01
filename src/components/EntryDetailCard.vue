@@ -20,19 +20,19 @@ const getThumbnailUrl = (url: string) => {
 </script>
 
 <template>
-  <v-card width="700">
+  <v-card max-width="800" elevation="0" border rounded="lg" class="bg-white">
     <v-card-title>Entry Details</v-card-title>
-    <v-card-text>
+    <v-card-text class="pt-4">
       <v-row>
-        <v-col cols="4">
-          <v-card :href="entry.videoUrl" target="_blank">
+        <v-col cols="12" md="4" class="d-flex align-start">
+          <v-card :href="entry.videoUrl" target="_blank" elevation="0" rounded="lg" class="w-100 border">
             <template #default>
-              <v-img :src="getThumbnailUrl(entry.videoUrl)" />
+              <v-img :src="getThumbnailUrl(entry.videoUrl)" rounded="lg" />
             </template>
           </v-card>
         </v-col>
-        <v-col cols="8">
-          <p>
+        <v-col cols="12" md="8">
+          <p class="text-body-1">
             <strong>Application:</strong> {{ entry.application }} <br />
             <strong>Description:</strong> {{ entry.description }} <br />
             <strong>Dimensions:</strong> {{ entry.dimensions }} <br />

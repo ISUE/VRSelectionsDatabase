@@ -1,29 +1,31 @@
 <template>
-  <v-container fluid>
-    <v-row align="center" style="background-color: #f5f5f5; margin: 0px 0px">
-      <v-col cols="auto">
-        <nuxt-link to="/">
-          <v-row align="center" no-gutters>
-            <v-col cols="auto">
-              <v-img width="50px" src="vrfox.png" @load="checkImagesLoaded" />
-            </v-col>
-            <v-col>
-              <v-card-title class="large-text">Home</v-card-title>
-            </v-col>
-          </v-row>
-        </nuxt-link>
-      </v-col>
-      <v-col>
-        <h1>
-          Interactive Database for Object Selection Techniques in Consumer VR
-          Applications
-        </h1>
-      </v-col>
-    </v-row>
+  <v-layout>
+    <v-main>
+      <v-row align="center" no-gutters class="pa-4 bg-white border-b mb-4">
+        <v-col cols="auto" class="mr-6">
+          <nuxt-link to="/" style="text-decoration: none; color: inherit;">
+            <v-row align="center" no-gutters>
+              <v-col cols="auto" class="mr-3">
+                <v-img width="50px" src="vrfox.png" @load="checkImagesLoaded" />
+              </v-col>
+              <v-col class="text-h5 font-weight-bold">
+                Home
+              </v-col>
+            </v-row>
+          </nuxt-link>
+        </v-col>
+        <v-col>
+          <div class="text-h4 font-weight-bold">
+            Interactive Database for Object Selection Techniques in Consumer VR Applications
+          </div>
+        </v-col>
+      </v-row>
+
+      <v-container fluid class="pt-2">
 
     <v-row>
       <v-col class="d-flex flex-column" cols="12" md="6">
-        <v-card class="mt-2 flex-grow-1">
+        <v-card class="mt-2 flex-grow-1 bg-white" elevation="0" border rounded="lg">
           <v-card-title>What is this?</v-card-title>
           <v-card-text>
             <ul class="ml-12">
@@ -45,7 +47,7 @@
             <LinksSection />
           </div>
         </v-card>
-        <v-card class="mt-2 flex-grow-1">
+        <v-card class="mt-2 flex-grow-1 bg-white" elevation="0" border rounded="lg">
           <v-card-title>Note</v-card-title>
           <v-card-text class="ml-4">
             Entries with * and ** indicate that the Interactor and Indication or
@@ -57,7 +59,7 @@
             timestamp and differentiate between them with the * and **.
           </v-card-text>
         </v-card>
-        <v-card class="mt-2 flex-grow-1">
+        <v-card class="mt-2 flex-grow-1 bg-white" elevation="0" border rounded="lg">
           <v-card-title>Contributing</v-card-title>
           <v-card-text>
             <v-row>
@@ -85,7 +87,7 @@
       </v-col>
 
       <v-col class="d-flex flex-column" cols="12" md="6">
-        <v-card class="mt-2 flex-grow-1 d-flex align-center justify-center">
+        <v-card class="mt-2 flex-grow-1 d-flex align-center justify-center bg-white" elevation="0" border rounded="lg">
           <template v-slot:default>
             <v-img src="webscreen.png" @load="checkImagesLoaded" max-width="100%" contain />
           </template>
@@ -95,9 +97,9 @@
 
     <v-row>
       <v-col cols="12" md="3">
-        <v-card>
+        <v-card elevation="0" border rounded="lg" class="bg-white">
           <v-card-title class="d-flex align-center">
-            <v-icon icon="mdi-filter" />
+            <v-icon icon="mdi-filter" class="mr-2" />
             Filters
           </v-card-title>
           <v-card-text>
@@ -239,11 +241,11 @@
         </v-card>
       </v-col>
       <v-col cols="12" md="9">
-        <v-card>
-          <v-card-title class="d-flex align-center">
-            <v-icon icon="mdi-database" />
+        <v-card elevation="0" border rounded="lg" class="bg-white">
+          <v-card-title class="d-flex align-center flex-wrap">
+            <v-icon icon="mdi-database" class="mr-2" />
             Database Entries
-            <v-spacer />
+            <v-spacer class="d-none d-md-flex" />
             <v-text-field
               v-model="search"
               density="compact"
@@ -291,11 +293,13 @@
       </v-col>
     </v-row>
   </v-container>
+  <CustomFooter />
+  </v-main>
 
   <v-dialog v-model="showEntryDetailCard" width="auto">
     <EntryDetailCard :entry="selectedEntry" />
   </v-dialog>
-  <CustomFooter />
+  </v-layout>
 </template>
 
 <script setup lang="ts">

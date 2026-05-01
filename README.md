@@ -57,5 +57,5 @@ npx serve .output/public
 ### Deploy
 
 ```bash
-scp -P PORT -r ./.output/public/ USER@IP:/home/www/website
+scp -P PORT -r ./.output/public/* USER@SERVER:/home/www/eecs-web/isuelab/research/vr_selections/
 ```

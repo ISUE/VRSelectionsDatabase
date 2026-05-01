@@ -9,7 +9,6 @@ export default defineNuxtConfig({
   srcDir: "src/",
   css: [
     "@/assets/styles/main.css",
-    "highlight.js/styles/stackoverflow-light.css",
   ],
   app: {
     baseURL: "/isuelab/research/vr_selections/",
@@ -69,7 +68,7 @@ export default defineNuxtConfig({
     },
   },
   build: {
-    transpile: ["vuetify", "@mdi/font", "@highlightjs/vue-plugin"],
+    transpile: ["vuetify", "@mdi/font"],
   },
   vite: {
     define: {
@@ -89,5 +88,5 @@ export default defineNuxtConfig({
     id: "G-Z88C79SNWQ",
   },
 
-  plugins: ["~/plugins/highlight.ts", "~/plugins/gtag.ts"],
+  plugins: ["~/plugins/gtag.ts"],
 });
