@@ -4,6 +4,7 @@ import vuetify, { transformAssetUrls } from "vite-plugin-vuetify";
 const ucf_lab = "https://www.eecs.ucf.edu/isuelab/";
 const project = "research/vr_selections/";
 const project_page = ucf_lab + project;
+const baseURL = "/isuelab/research/vr_selections/";
 
 export default defineNuxtConfig({
   srcDir: "src/",
@@ -11,9 +12,7 @@ export default defineNuxtConfig({
     "@/assets/styles/main.css",
   ],
   app: {
-    baseURL: "/isuelab/research/vr_selections/",
-    buildAssetsDir: "/isuelab/research/vr_selections/_nuxt/",
-    cdnURL: "/isuelab/research/vr_selections/",
+    baseURL,
     head: {
       charset: "utf-8",
       viewport: "width=device-width, initial-scale=1.0",
@@ -38,7 +37,7 @@ export default defineNuxtConfig({
         },
         {
           property: "og:image",
-          content: `${project_page}/preview.png`,
+          content: `${project_page}preview.png`,
         },
         // Twitter
         { name: "twitter:card", content: "summary_large_image" },
@@ -55,14 +54,14 @@ export default defineNuxtConfig({
         },
         {
           name: "twitter:image",
-          content: `${project_page}/preview.png`,
+          content: `${project_page}preview.png`,
         },
       ],
       link: [
         {
           rel: "icon",
           type: "image/x-icon",
-          href: "/isuelab/research/vr_selections/logo.ico",
+          href: `${baseURL}logo.ico`,
         },
       ],
     },

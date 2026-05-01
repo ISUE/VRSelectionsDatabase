@@ -51,8 +51,12 @@ yarn generate
 ### Serve generated static pages to test locally
 
 ```bash
-npx serve .output/public
+yarn preview:static
+# npx serve .output/public
 ```
+
+This serves a local directory that mirrors the production URL path. Open
+`http://localhost:3000/isuelab/research/vr_selections/`.
 
 ### Deploy
 
