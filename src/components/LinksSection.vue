@@ -33,8 +33,8 @@
 
 <script setup>
 const pdfLink =
-  "https://www.eecs.ucf.edu/isuelab/publications/pubs/MaslychISMAR2024.pdf";
+  "https://cs.ucf.edu/icerc/isuelab/publications/pubs/MaslychISMAR2024.pdf";
 const sourceCodeLink = "https://github.com/ISUE/VRSelectionsDatabase";
-const labPageLink = "https://www.eecs.ucf.edu/isuelab/";
+const labPageLink = "https://cs.ucf.edu/icerc/isuelab/";
 const doiLink = "https://doi.org/10.1109/ISMAR62088.2024.00115";
 </script>

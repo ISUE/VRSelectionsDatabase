@@ -1,10 +1,10 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import vuetify, { transformAssetUrls } from "vite-plugin-vuetify";
 
-const ucf_lab = "https://www.eecs.ucf.edu/isuelab/";
+const ucf_lab = "https://cs.ucf.edu/icerc/isuelab/";
 const project = "research/vr_selections/";
 const project_page = ucf_lab + project;
-const baseURL = "/isuelab/research/vr_selections/";
+const baseURL = "/icerc/isuelab/research/vr_selections/";
 
 export default defineNuxtConfig({
   srcDir: "src/",

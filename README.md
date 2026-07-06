@@ -1,6 +1,6 @@
 # Database of Selection Techniques in Consumer VR Applications
 
-This [interactive database](https://www.eecs.ucf.edu/isuelab/research/vr_selections/) contains a taxonomy with examples and scenarios where selections occur in 200+ consumer VR applications. The goal of this work is to connect the research and literature on VR selection methodology with implementations in-practice. [The research paper](https://www.eecs.ucf.edu/isuelab/publications/pubs/MaslychISMAR2024.pdf) was presented at IEEE ISMAR 2024.
+This [interactive database](https://cs.ucf.edu/icerc/isuelab/research/vr_selections/) contains a taxonomy with examples and scenarios where selections occur in 200+ consumer VR applications. The goal of this work is to connect the research and literature on VR selection methodology with implementations in-practice. [The research paper](https://cs.ucf.edu/icerc/isuelab/publications/pubs/MaslychISMAR2024.pdf) was presented at IEEE ISMAR 2024.
 
 ![Taxonomy](docs/TAXONOMY.svg)
 
@@ -56,10 +56,4 @@ yarn preview:static
 ```
 
 This serves a local directory that mirrors the production URL path. Open
-`http://localhost:3000/isuelab/research/vr_selections/`.
-
-### Deploy
-
-```bash
-scp -P PORT -r ./.output/public/* USER@SERVER:/home/www/eecs-web/isuelab/research/vr_selections/
-```
+`http://localhost:3000/icerc/isuelab/research/vr_selections/`.

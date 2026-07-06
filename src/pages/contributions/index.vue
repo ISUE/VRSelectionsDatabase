@@ -807,7 +807,7 @@ const citationText = ref<string>(
         Taranta, Eugene Matthew and Bergström, Joanna and LaViola Jr, Joseph J.},
       booktitle = {2024 IEEE International Symposium on Mixed and Augmented Reality (ISMAR)}, 
       title = {From Research to Practice: Survey and Taxonomy of Object Selection in Consumer VR Applications},
-      url = {https://www.eecs.ucf.edu/isuelab/publications/pubs/MaslychISMAR2024.pdf},
+      url = {https://cs.ucf.edu/icerc/isuelab/publications/pubs/MaslychISMAR2024.pdf},
       publisher = {IEEE},
       location = {Seattle, WA, USA},
       series = {ISMAR '24},
@@ -821,7 +821,7 @@ const csvLink =
   "https://github.com/ISUE/VRSelectionsDatabase/blob/main/src/public/data_website.csv";
 const sourceCodeLink = "https://github.com/ISUE/VRSelectionsDatabase";
 
-const ucf_lab = "https://www.eecs.ucf.edu/isuelab/";
+const ucf_lab = "https://cs.ucf.edu/icerc/isuelab/";
 const project = "research/vr_selections/";
 const contributions = "/contributions";
 const project_page = ucf_lab + project;
@@ -881,7 +881,7 @@ useHead({
     {
       rel: "icon",
       type: "image/x-icon",
-      href: "/isuelab/research/vr_selections/logo.ico",
+      href: "/icerc/isuelab/research/vr_selections/logo.ico",
     },
   ],
 });

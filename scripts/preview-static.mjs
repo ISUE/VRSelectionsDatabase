@@ -2,7 +2,7 @@ import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { resolve, relative } from "node:path";
 import { spawn } from "node:child_process";
 
-const projectBase = "isuelab/research/vr_selections";
+const projectBase = "icerc/isuelab/research/vr_selections";
 const root = process.cwd();
 const publicDir = resolve(root, ".output/public");
 const previewRoot = resolve(root, ".output/local-preview");
@@ -25,7 +25,7 @@ mkdirSync(previewAppDir, { recursive: true });
 cpSync(publicDir, previewAppDir, { recursive: true });
 
 console.log(`Prepared local static preview at ${previewAppDir}`);
-console.log("Open http://localhost:3000/isuelab/research/vr_selections/");
+console.log("Open http://localhost:3000/icerc/isuelab/research/vr_selections/");
 
 if (process.argv.includes("--prepare-only")) {
   process.exit(0);
