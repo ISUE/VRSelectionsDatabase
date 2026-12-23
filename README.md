@@ -28,7 +28,7 @@ If you find this work useful, consider citing it:
 
 ## Development and deployment
 
-Requires `node`, `yarn`.
+Requires Yarn Classic (1.x) and Node.js within Nuxt 4’s supported range (`^22.22.3 || ^24.15.0 || >=26.0.0`).
 
 ### Installing dependencies
 

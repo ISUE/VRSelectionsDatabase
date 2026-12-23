@@ -6,7 +6,7 @@
           <nuxt-link to="/" style="text-decoration: none; color: inherit;">
             <v-row align="center" no-gutters>
               <v-col cols="auto" class="mr-3">
-                <v-img width="50px" src="vrfox.png" />
+                <v-img width="50px" :src="baseURL + 'vrfox.png'" />
               </v-col>
               <v-col class="text-h5 font-weight-bold">
                 Home
@@ -782,7 +782,7 @@
                 <v-card class="mt-2" elevation="0" border rounded="lg">
                   <v-card-text>
                     <template v-slot:default>
-                      <v-img src="webscreen.png" />
+                      <v-img :src="baseURL + 'webscreen.png'" />
                     </template>
                   </v-card-text>
                 </v-card>
@@ -817,6 +817,7 @@ const citationText = ref<string>(
       year = {2024},
 }`
 );
+const { baseURL } = useRuntimeConfig().app;
 const csvLink =
   "https://github.com/ISUE/VRSelectionsDatabase/blob/main/src/public/data_website.csv";
 const sourceCodeLink = "https://github.com/ISUE/VRSelectionsDatabase";
@@ -831,7 +832,7 @@ const ucf_lab_contributions = project_page + contributions;
 const panel = ref([0]); // Open the first outer panel by default
 const nestedPanel = ref([0]); // Open the first nested panel by default
 
-import { useHead } from "@unhead/vue";
+import { useHead } from "#imports";
 
 useHead({
   title: "VR Selection Techniques Database - Contributions",

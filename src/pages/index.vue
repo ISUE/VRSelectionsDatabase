@@ -6,7 +6,7 @@
           <nuxt-link to="/" style="text-decoration: none; color: inherit;">
             <v-row align="center" no-gutters>
               <v-col cols="auto" class="mr-3">
-                <v-img width="50px" src="vrfox.png" @load="checkImagesLoaded" />
+                <v-img width="50px" :src="baseURL + 'vrfox.png'" eager @load="checkImagesLoaded" />
               </v-col>
               <v-col class="text-h5 font-weight-bold">
                 Home
@@ -89,7 +89,7 @@
       <v-col class="d-flex flex-column" cols="12" md="6">
         <v-card class="mt-2 flex-grow-1 d-flex align-center justify-center bg-white" elevation="0" border rounded="lg">
           <template v-slot:default>
-            <v-img src="webscreen.png" @load="checkImagesLoaded" max-width="100%" contain />
+            <v-img :src="baseURL + 'webscreen.png'" eager @load="checkImagesLoaded" max-width="100%" contain />
           </template>
         </v-card>
       </v-col>
@@ -304,9 +304,10 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { useDebounce } from "@vueuse/core";
+import { refDebounced } from "@vueuse/core";
 import type { Entry } from "~/types";
 
+const { baseURL } = useRuntimeConfig().app;
 const loadCsv = useNuxtApp().$loadCsv;
 const data = ref<Entry[]>([]);
 const loading = ref(true);
@@ -329,7 +330,7 @@ onMounted(async () => {
 });
 
 const search = ref("");
-const debouncedSearch = useDebounce(search, 300);
+const debouncedSearch = refDebounced(search, 300);
 
 const showEntryDetailCard = ref(false);
 const selectedEntry = ref({} as Entry);

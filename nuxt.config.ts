@@ -8,6 +8,10 @@ const baseURL = "/icerc/isuelab/research/vr_selections/";
 
 export default defineNuxtConfig({
   srcDir: "src/",
+  dir: {
+    public: "src/public",
+  },
+  serverDir: "src/server",
   css: [
     "@/assets/styles/main.css",
   ],
