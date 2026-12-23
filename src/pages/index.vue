@@ -67,7 +67,7 @@
                 cols="2"
                 class="d-flex flex-column justify-center align-center"
               >
-                <nuxt-link to="/contributions">
+                <nuxt-link to="/contributions/">
                   <div class="text-center">
                     <v-icon size="50">mdi-arrow-right-circle</v-icon>
                   </div>
@@ -75,11 +75,11 @@
               </v-col>
               <v-col cols="10">
                 This database is open-access,
-                <nuxt-link to="/contributions">open to contributions</nuxt-link
+                <nuxt-link to="/contributions/">open to contributions</nuxt-link
                 >, and will be updated with new games and newly identified
                 methods for selections in consumer VR applications. If you find
                 it useful in your work, please consider
-                <nuxt-link to="/contributions">citing</nuxt-link> it.
+                <nuxt-link to="/contributions/">citing</nuxt-link> it.
               </v-col>
             </v-row>
           </v-card-text>
@@ -305,9 +305,17 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { refDebounced } from "@vueuse/core";
+import { useHead } from "#imports";
 import type { Entry } from "~/types";
 
 const { baseURL } = useRuntimeConfig().app;
+
+useHead({
+  link: [
+    { rel: "canonical", href: new URL(baseURL, "https://cs.ucf.edu").href },
+  ],
+});
+
 const loadCsv = useNuxtApp().$loadCsv;
 const data = ref<Entry[]>([]);
 const loading = ref(true);

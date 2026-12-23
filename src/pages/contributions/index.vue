@@ -800,6 +800,8 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
+import { useHead } from "#imports";
+
 const citationText = ref<string>(
   `@inproceedings{maslych2024selectionsdatabase,
       author = {Maslych, Mykola and Yu, Difeng and Ghasemaghaei, Amirpouya and
@@ -823,16 +825,12 @@ const csvLink =
 const sourceCodeLink = "https://github.com/ISUE/VRSelectionsDatabase";
 
 const ucf_lab = "https://cs.ucf.edu/icerc/isuelab/";
-const project = "research/vr_selections/";
-const contributions = "/contributions";
-const project_page = ucf_lab + project;
-const ucf_lab_contributions = project_page + contributions;
+const project_page = new URL(baseURL, ucf_lab).href;
+const ucf_lab_contributions = new URL("contributions/", project_page).href;
 
 // Expansion panel state
 const panel = ref([0]); // Open the first outer panel by default
 const nestedPanel = ref([0]); // Open the first nested panel by default
-
-import { useHead } from "#imports";
 
 useHead({
   title: "VR Selection Techniques Database - Contributions",
@@ -855,11 +853,11 @@ useHead({
     },
     {
       property: "og:image",
-      content: `${project}/preview.png`,
+      content: `${project_page}preview.png`,
     },
     { name: "twitter:card", content: "summary_large_image" },
     { property: "twitter:domain", content: ucf_lab },
-    { property: "twitter:url", content: project_page },
+    { property: "twitter:url", content: ucf_lab_contributions },
     {
       name: "twitter:title",
       content: "VR Selection Techniques Database",
@@ -871,10 +869,11 @@ useHead({
     },
     {
       name: "twitter:image",
-      content: `${project}/preview.png`,
+      content: `${project_page}preview.png`,
     },
   ],
   link: [
+    { rel: "canonical", href: ucf_lab_contributions },
     {
       rel: "stylesheet",
       href: "https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap",
